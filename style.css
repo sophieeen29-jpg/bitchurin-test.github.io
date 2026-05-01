@@ -1,0 +1,282 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0e6d2 0%, #e2d4bd 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .test-card {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            border: none;
+            border-radius: 2rem;
+            background: rgba(255, 250, 240, 0.98);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: cardGlow 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        @keyframes cardGlow {
+            0% {
+                opacity: 0;
+                transform: scale(0.96) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #8b5a2b 0%, #5a3a1a 100%);
+            border-radius: 2rem 2rem 1.5rem 1.5rem;
+            padding: 1.5rem 2rem;
+            color: #ffefcf;
+        }
+
+        .badge-question {
+            background: rgba(255, 239, 190, 0.25);
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(3px);
+        }
+
+        .progress-custom {
+            height: 10px;
+            border-radius: 20px;
+            background-color: #e9e0cf;
+            overflow: hidden;
+        }
+        .progress-bar-custom {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #d4a373, #b5833a);
+            border-radius: 20px;
+            transition: width 0.45s cubic-bezier(0.22, 0.97, 0.36, 1.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-bar-custom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(120deg, rgba(255,255,200,0.4) 0%, rgba(255,255,200,0) 60%);
+            animation: shimmer 1.8s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        .option-item {
+            background: #fffbf5;
+            border: 1.5px solid #e6d5b8;
+            border-radius: 1.25rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            color: #4a3b28;
+        }
+
+        .option-item:hover {
+            background-color: #fff4e4;
+            border-color: #c49a6c;
+            transform: translateX(8px) scale(1.01);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-item.active-option {
+            background: linear-gradient(105deg, #fdedd3, #f7e3ca);
+            border-color: #b87a3a;
+            box-shadow: 0 10px 20px -8px rgba(184, 122, 58, 0.3);
+        }
+        
+        .option-letter {
+            width: 34px;
+            height: 34px;
+            background: #f3e9db;
+            border-radius: 60%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #6b4c2c;
+            transition: 0.2s;
+        }
+        
+        .active-option .option-letter {
+            background: #c28542;
+            color: white;
+            box-shadow: 0 2px 8px rgba(194, 133, 66, 0.3);
+        }
+
+        /* Стили для фото-вопроса */
+        .photo-option {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f9f3e8;
+        }
+        
+        .photo-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        
+        .photo-option.active-option-photo {
+            border-color: #c28542;
+            background: #fff4e4;
+            box-shadow: 0 8px 20px rgba(194, 133, 66, 0.25);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .photo-caption {
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #4a3b28;
+        }
+        
+        .btn-animated {
+            transition: all 0.2s ease;
+            border-radius: 50px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+        }
+        .btn-animated:active {
+            transform: scale(0.96);
+        }
+        .btn-primary-custom {
+            background: linear-gradient(100deg, #6b3f1c, #4a2a10);
+            border: none;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: linear-gradient(100deg, #7e4f2a, #5c3518);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+        }
+        .btn-outline-custom {
+            border: 1.5px solid #d4b48c;
+            background: white;
+            color: #5c3d1e;
+        }
+        .btn-outline-custom:hover {
+            border-color: #b87a3a;
+            background: #fff5ea;
+            transform: translateY(-2px);
+        }
+
+        .question-appear {
+            animation: slideFade 0.35s forwards;
+        }
+        @keyframes slideFade {
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .result-card {
+            background: linear-gradient(120deg, #fff9ef, #fff3e4);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            animation: resultPop 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes resultPop {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .answer-review-item {
+            background: #fffef7;
+            border-left: 4px solid;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s;
+        }
+        
+        .answer-review-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .answer-review-item.correct {
+            border-left-color: #2c6e2c;
+            background: #f0f9f0;
+        }
+        
+        .answer-review-item.incorrect {
+            border-left-color: #b3432f;
+            background: #fff5f3;
+        }
+        
+        .badge-correct {
+            background: #2c6e2c;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        
+        .badge-incorrect {
+            background: #b3432f;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        
+        .user-answer {
+            background: #f5eee2;
+            border-radius: 8px;
+            padding: 6px 12px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .restart-icon {
+            transition: transform 0.3s;
+        }
+        
+        .restart-icon:hover {
+            transform: rotate(120deg) scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .photo-img {
+                height: 150px;
+            }
+        } 
